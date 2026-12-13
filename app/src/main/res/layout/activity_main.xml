@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="مرسل رسائل مواعيد أنيرا"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnPickCsv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1. اختيار ملف CSV (من Excel)"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="2. اختيار الشريحة (SIM):"
+            android:textSize="16sp"
+            android:layout_marginBottom="6dp" />
+
+        <Spinner
+            android:id="@+id/spinnerSim"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/etTemplate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:hint="قالب الرسالة (استخدم {name} و {date})"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:padding="10dp"
+            android:text="مرحباً {name}، نذكرك بموعدك في مركز أنيرا بتاريخ {date}."
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnSendNext"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="3. إرسال للمريض التالي"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="لم يتم تحميل ملف بعد."
+            android:textSize="15sp"
+            android:padding="10dp"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:id="@+id/tvQueuePreview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="القائمة ستظهر هنا بعد اختيار الملف."
+            android:textSize="14sp" />
+
+    </LinearLayout>
+</ScrollView>
