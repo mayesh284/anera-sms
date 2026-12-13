@@ -20,6 +20,14 @@ import androidx.core.content.ContextCompat
 import java.io.BufferedReader
 import java.io.InputStreamReader
 
+data class PatientItem(
+    val id: Int,
+    val name: String,
+    val phone: String,
+    val appointmentDate: String = "",
+    var status: String = "في الانتظار"
+)
+
 class MainActivity : AppCompatActivity() {
 
     private lateinit var btnPickCsv: Button
