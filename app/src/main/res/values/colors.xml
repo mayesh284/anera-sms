@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ألوان هوية anera الرسمية من الشعار -->
+    <color name="anera_blue">#345E7D</color>
+    <color name="anera_blue_dark">#1F3F56</color>
+    <color name="anera_orange">#F38A1E</color>
+    <color name="anera_teal">#0097A7</color>
+    <color name="anera_teal_dark">#006978</color>
+
+    <!-- ألوان الخلفية والنصوص -->
+    <color name="bg_screen">#F5F7FA</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="border_light">#DCE3EA</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+
+    <!-- ألوان الحالات -->
+    <color name="status_sent">#0097A7</color>
+    <color name="status_pending">#F38A1E</color>
+    <color name="status_error">#D32F2F</color>
+</resources>
