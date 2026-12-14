@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_screen"
@@ -11,15 +11,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:padding="12dp">
 
-        <!-- 1. بطاقة شعار وبيانات مؤسسة anera -->
+        <!-- الهيدر وشريط الإنجاز -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="10dp"
             app:cardBackgroundColor="@color/bg_card"
-            app:cardCornerRadius="16dp"
+            app:cardCornerRadius="14dp"
             app:cardElevation="2dp"
             app:strokeColor="@color/border_light"
             app:strokeWidth="1dp">
@@ -28,7 +28,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="14dp">
+                android:padding="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -36,90 +36,131 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        app:cardBackgroundColor="@color/bg_card"
-                        app:cardCornerRadius="14dp"
-                        app:cardElevation="0dp"
-                        app:strokeColor="@color/border_light"
-                        app:strokeWidth="1dp">
-
-                        <ImageView
-                            android:id="@+id/ivLogo"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:contentDescription="شعار anera"
-                            android:padding="6dp"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/anera_logo" />
-                    </com.google.android.material.card.MaterialCardView>
+                    <ImageView
+                        android:id="@+id/ivLogo"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="شعار أنيرا"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/anera_logo" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/tvOrgName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="anera — نظام رسائل المواعيد"
+                            android:text="مركز أنيرا — الإرسال السريع"
                             android:textColor="@color/anera_blue"
-                            android:textSize="18sp"
+                            android:textSize="17sp"
                             android:textStyle="bold" />
 
                         <TextView
-                            android:id="@+id/tvOrgDetails"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="مؤسسة anera • الرعاية الصحية الأولية — خانيونس، قطاع غزة"
+                            android:text="عيادة الأم والطفل • خانيونس — قطاع غزة"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvProgressLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 من 0"
+                        android:textColor="@color/anera_blue"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="8dp"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressTint="@color/anera_teal" />
+
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="جاهز • اختر ملف إكسل (xlsx / csv) للبدء"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- منطقة استيراد ملف الإكسل -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            app:cardBackgroundColor="@color/bg_card"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="1dp"
+            app:strokeColor="@color/anera_blue"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPickFile"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:text="اختر ملف إكسل (XLSX / CSV)"
+                    android:textColor="@color/bg_card"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/anera_blue"
+                    app:cornerRadius="10dp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@color/bg_screen"
+                    android:layout_marginTop="8dp"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="8dp">
-
-                    <View
-                        android:layout_width="8dp"
-                        android:layout_height="8dp"
-                        android:background="@color/anera_teal" />
+                    android:orientation="horizontal">
 
                     <TextView
-                        android:id="@+id/tvStatus"
-                        android:layout_width="0dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:text="الشريحة:"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <Spinner
+                        android:id="@+id/spinnerSim"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:text="جاهز • اختر ملف الكشف للبدء"
-                        android:textColor="@color/text_primary"
-                        android:textSize="13sp" />
+                        android:background="@color/bg_screen" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- 2. بطاقة الملف والشريحة والتحكم بالرقم الحالي -->
+        <!-- بطاقة الإرسال الفردي السريع (النشطة) -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="10dp"
             app:cardBackgroundColor="@color/bg_card"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
-            app:strokeColor="@color/border_light"
-            app:strokeWidth="1dp">
+            app:cardCornerRadius="14dp"
+            app:cardElevation="3dp"
+            app:strokeColor="@color/anera_blue"
+            app:strokeWidth="1.5dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -127,60 +168,55 @@
                 android:orientation="vertical"
                 android:padding="14dp">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnPickCsv"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="1. اختيار ملف الكشف (CSV / إكسل)"
-                    android:textColor="@color/bg_card"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/anera_blue"
-                    app:cornerRadius="12dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="2. شريحة الإرسال (SIM):"
-                    android:textColor="@color/text_primary"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <Spinner
-                    android:id="@+id/spinnerSim"
-                    android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginTop="4dp"
-                    android:background="@color/bg_screen"
-                    android:paddingHorizontal="8dp" />
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <TextView
-                        android:id="@+id/tvCurrentRecipient"
+                        android:id="@+id/tvActiveBadge"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="المستلم الحالي: لا يوجد سجل محمّل"
-                        android:textColor="@color/anera_blue_dark"
-                        android:textSize="14sp"
+                        android:text="وضع الإرسال الفردي السريع • الحالة 0 من 0"
+                        android:textColor="@color/anera_blue"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/tvCounter"
+                        android:id="@+id/tvCategoryTag"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="0 / 0"
+                        android:background="@color/bg_screen"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="3dp"
+                        android:text="أطفال"
                         android:textColor="@color/anera_orange"
-                        android:textSize="13sp"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
+                <TextView
+                    android:id="@+id/tvRecipientName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="لا يوجد سجل محمّل"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvRecipientDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="الموعد: -"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <!-- تعديل رقم الجوال -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -189,28 +225,181 @@
                     android:orientation="horizontal">
 
                     <EditText
-                        android:id="@+id/etCurrentPhone"
+                        android:id="@+id/etPhone"
                         android:layout_width="0dp"
-                        android:layout_height="46dp"
+                        android:layout_height="42dp"
                         android:layout_weight="1"
                         android:background="@color/bg_screen"
-                        android:hint="تعديل رقم الجوال الحالي..."
+                        android:hint="رقم الجوال..."
                         android:inputType="phone"
-                        android:paddingHorizontal="12dp"
+                        android:paddingHorizontal="10dp"
                         android:textColor="@color/text_primary"
-                        android:textColorHint="@color/text_secondary"
                         android:textSize="14sp" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnSavePhone"
+                        android:id="@+id/btnUpdatePhone"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="46dp"
-                        android:layout_marginStart="8dp"
-                        android:text="حفظ الرقم"
-                        android:textColor="@color/bg_card"
-                        app:backgroundTint="@color/anera_orange"
-                        app:cornerRadius="10dp" />
+                        android:layout_height="42dp"
+                        android:layout_marginStart="6dp"
+                        android:text="تعديل الرقم"
+                        android:textColor="@color/anera_blue"
+                        android:textSize="12sp"
+                        app:cornerRadius="8dp"
+                        app:strokeColor="@color/anera_blue" />
                 </LinearLayout>
+
+                <!-- تبديل نوع الرسالة / القسم (أطفال - أمهات) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnModeChildren"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:text="رسالة أطفال"
+                        android:textColor="@color/bg_card"
+                        android:textSize="12sp"
+                        app:backgroundTint="@color/anera_blue"
+                        app:cornerRadius="8dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnModeMothers"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:text="رسالة أمهات"
+                        android:textColor="@color/bg_card"
+                        android:textSize="12sp"
+                        app:backgroundTint="@color/anera_teal"
+                        app:cornerRadius="8dp" />
+                </LinearLayout>
+
+                <!-- نص الرسالة الحر القابل للتعديل بالكامل -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="نص الرسالة (يمكنك تعديله بحرية — متاح: {name} {date} {phone}):"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+
+                <EditText
+                    android:id="@+id/etMessageBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@color/bg_screen"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine"
+                    android:minLines="3"
+                    android:padding="10dp"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+
+                <!-- زر الإرسال الرئيسي -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSendNow"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:text="إرسال من الشريحة الآن"
+                    android:textColor="@color/bg_card"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/anera_blue"
+                    app:cornerRadius="10dp" />
+
+                <!-- أزرار التنقل والإجراءات السريعة -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPrev"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:text="السابق"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        app:cornerRadius="8dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNext"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginHorizontal="4dp"
+                        android:layout_weight="1"
+                        android:text="التالي"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        app:cornerRadius="8dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMarkSentSkip"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1.3"
+                        android:text="تم الإرسال / تخطي"
+                        android:textColor="@color/anera_orange"
+                        android:textSize="11sp"
+                        app:cornerRadius="8dp"
+                        app:strokeColor="@color/anera_orange" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCopyText"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="4dp"
+                    android:text="نسخ النص المعايَن"
+                    android:textColor="@color/anera_teal_dark"
+                    android:textSize="12sp"
+                    app:cornerRadius="8dp"
+                    app:strokeColor="@color/anera_teal" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- البحث والفلترة والقائمة -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/bg_card"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="1dp"
+            app:strokeColor="@color/border_light"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <EditText
+                    android:id="@+id/etSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:background="@color/bg_screen"
+                    android:hint="ابحث بالاسم أو رقم الجوال..."
+                    android:paddingHorizontal="12dp"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -219,202 +408,48 @@
                     android:orientation="horizontal">
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnPrevPatient"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:id="@+id/btnFilterAll"
                         android:layout_width="0dp"
-                        android:layout_height="42dp"
-                        android:layout_marginEnd="6dp"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="4dp"
                         android:layout_weight="1"
-                        android:text="السابق"
-                        android:textColor="@color/anera_blue"
-                        app:cornerRadius="10dp"
-                        app:strokeColor="@color/anera_blue"
-                        app:strokeWidth="1dp" />
+                        android:text="الكل"
+                        android:textColor="@color/bg_card"
+                        android:textSize="12sp"
+                        app:backgroundTint="@color/anera_blue"
+                        app:cornerRadius="8dp" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnNextPatient"
+                        android:id="@+id/btnFilterRemaining"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="0dp"
-                        android:layout_height="42dp"
-                        android:layout_marginStart="6dp"
+                        android:layout_height="38dp"
+                        android:layout_marginHorizontal="4dp"
                         android:layout_weight="1"
-                        android:text="التالي"
-                        android:textColor="@color/anera_blue"
-                        app:cornerRadius="10dp"
-                        app:strokeColor="@color/anera_blue"
-                        app:strokeWidth="1dp" />
+                        android:text="المتبقي"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        app:cornerRadius="8dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnFilterSent"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:text="المرسل"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        app:cornerRadius="8dp" />
                 </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- 3. بطاقة شق أطفال -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardBackgroundColor="@color/bg_card"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
-            app:strokeColor="@color/anera_blue"
-            app:strokeWidth="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="14dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="شق أطفال — تذكير ومتابعة موعد الطفل"
-                    android:textColor="@color/anera_blue"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="المتغيرات المتاحة: {name}  {date}  {phone}"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
-
-                <EditText
-                    android:id="@+id/etTemplate1"
+                    android:id="@+id/tvListInfo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@color/bg_screen"
-                    android:gravity="top|start"
-                    android:inputType="textMultiLine"
-                    android:minLines="3"
-                    android:padding="10dp"
-                    android:text="مرحباً {name}، نذكّركم بموعد مراجعة الطفل في عيادة anera بتاريخ {date}."
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:id="@+id/tvPreviewMsg1"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="معاينة رسالة شق أطفال: -"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSendMsg1"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="10dp"
-                    android:text="إرسال رسالة شق أطفال للمستلم الحالي"
-                    android:textColor="@color/bg_card"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/anera_blue"
-                    app:cornerRadius="12dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- 4. بطاقة شق أمهات -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardBackgroundColor="@color/bg_card"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
-            app:strokeColor="@color/anera_teal"
-            app:strokeWidth="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="14dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="شق أمهات — تذكير ومتابعة موعد الأم"
-                    android:textColor="@color/anera_teal_dark"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="المتغيرات المتاحة: {name}  {date}  {phone}"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
-
-                <EditText
-                    android:id="@+id/etTemplate2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:background="@color/bg_screen"
-                    android:gravity="top|start"
-                    android:inputType="textMultiLine"
-                    android:minLines="3"
-                    android:padding="10dp"
-                    android:text="مرحباً {name}، نذكّرك بموعد متابعة الأم في عيادة anera بتاريخ {date}."
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:id="@+id/tvPreviewMsg2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="معاينة رسالة شق أمهات: -"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSendMsg2"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="10dp"
-                    android:text="إرسال رسالة شق أمهات للمستلم الحالي"
-                    android:textColor="@color/bg_card"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/anera_teal"
-                    app:cornerRadius="12dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- 5. بطاقة قائمة السجلات -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/bg_card"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="2dp"
-            app:strokeColor="@color/border_light"
-            app:strokeWidth="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="14dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="قائمة السجلات والحالة"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvQueuePreview"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="القائمة فارغة."
+                    android:text="القائمة فارغة — اختر ملف إكسل لعرض السجلات."
                     android:textColor="@color/text_primary"
                     android:textSize="13sp" />
             </LinearLayout>
