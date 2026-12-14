@@ -44,7 +44,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnPrevPatient: Button
     private lateinit var btnNextPatient: Button
 
-    // الرسالة 1: شق أطفال | الرسالة 2: شق أمهات
     private lateinit var etTemplate1: EditText
     private lateinit var tvPreviewMsg1: TextView
     private lateinit var btnSendMsg1: Button
