@@ -13,7 +13,6 @@
         android:orientation="vertical"
         android:padding="14dp">
 
-        <!-- 1. بطاقة شعار وبيانات مؤسسة anera -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -82,7 +81,6 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- شريط حالة سريع -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -104,14 +102,13 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:text="جاهز • اختر ملف CSV للبدء"
+                        android:text="جاهز • اختر ملف الكشف للبدء"
                         android:textColor="@color/text_primary"
                         android:textSize="13sp" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- 2. بطاقة الملف والشريحة والتحكم بالرقم الحالي -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -132,7 +129,7 @@
                     android:id="@+id/btnPickCsv"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
-                    android:text="1. اختيار ملف CSV"
+                    android:text="1. اختيار ملف الكشف (CSV / إكسل)"
                     android:textColor="@color/bg_card"
                     android:textStyle="bold"
                     app:backgroundTint="@color/anera_blue"
@@ -155,7 +152,6 @@
                     android:background="@color/bg_screen"
                     android:paddingHorizontal="8dp" />
 
-                <!-- معلومات السجل الحالي وتبديل/تعديل الرقم -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -214,7 +210,6 @@
                         app:cornerRadius="10dp" />
                 </LinearLayout>
 
-                <!-- أزرار التنقل بين الأرقام -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -231,7 +226,8 @@
                         android:text="السابق"
                         android:textColor="@color/anera_blue"
                         app:cornerRadius="10dp"
-                        app:strokeColor="@color/anera_blue" />
+                        app:strokeColor="@color/anera_blue"
+                        app:strokeWidth="1dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnNextPatient"
@@ -243,12 +239,12 @@
                         android:text="التالي"
                         android:textColor="@color/anera_blue"
                         app:cornerRadius="10dp"
-                        app:strokeColor="@color/anera_blue" />
+                        app:strokeColor="@color/anera_blue"
+                        app:strokeWidth="1dp" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- 3. بطاقة الرسالة الأولى (تذكير بالموعد) -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -268,7 +264,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="الرسالة 1 — تذكير بالموعد"
+                    android:text="شق أطفال — تذكير ومتابعة موعد الطفل"
                     android:textColor="@color/anera_blue"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -291,7 +287,7 @@
                     android:inputType="textMultiLine"
                     android:minLines="3"
                     android:padding="10dp"
-                    android:text="مرحباً {name}، نذكّرك بموعدك في مركز anera بتاريخ {date}."
+                    android:text="مرحباً {name}، نذكّركم بموعد مراجعة الطفل في عيادة anera بتاريخ {date}."
                     android:textColor="@color/text_primary"
                     android:textSize="14sp" />
 
@@ -300,7 +296,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="معاينة الرسالة 1: -"
+                    android:text="معاينة رسالة شق أطفال: -"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
@@ -309,7 +305,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="46dp"
                     android:layout_marginTop="10dp"
-                    android:text="إرسال الرسالة 1 للمستلم الحالي"
+                    android:text="إرسال رسالة شق أطفال للمستلم الحالي"
                     android:textColor="@color/bg_card"
                     android:textStyle="bold"
                     app:backgroundTint="@color/anera_blue"
@@ -317,7 +313,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- 4. بطاقة الرسالة الثانية (متابعة / تأكيد إضافي) -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -337,7 +332,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="الرسالة 2 — متابعة وإشعار"
+                    android:text="شق أمهات — تذكير ومتابعة موعد الأم"
                     android:textColor="@color/anera_teal_dark"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -360,7 +355,7 @@
                     android:inputType="textMultiLine"
                     android:minLines="3"
                     android:padding="10dp"
-                    android:text="مرحباً {name}، نتابع معك موعد مراجعتك في anera بتاريخ {date}."
+                    android:text="مرحباً {name}، نذكّرك بموعد متابعة الأم في عيادة anera بتاريخ {date}."
                     android:textColor="@color/text_primary"
                     android:textSize="14sp" />
 
@@ -369,7 +364,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="معاينة الرسالة 2: -"
+                    android:text="معاينة رسالة شق أمهات: -"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
@@ -378,7 +373,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="46dp"
                     android:layout_marginTop="10dp"
-                    android:text="إرسال الرسالة 2 للمستلم الحالي"
+                    android:text="إرسال رسالة شق أمهات للمستلم الحالي"
                     android:textColor="@color/bg_card"
                     android:textStyle="bold"
                     app:backgroundTint="@color/anera_teal"
@@ -386,7 +381,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- 5. بطاقة قائمة السجلات -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
